@@ -1,0 +1,60 @@
+{
+  "version": "1.0",
+  "providers": [
+    {
+      "name": "crew",
+      "type": "crew_ai",
+      "auth": { "env": "CREW_API_KEY" },
+      "options": {
+        "crew_id": "crew-12345",
+        "base_url": "https://api.crewai.com"
+      }
+    },
+    {
+      "name": "openai",
+      "type": "openai",
+      "auth": { "env": "OPENAI_API_KEY" },
+      "options": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    {
+      "name": "ollama",
+      "type": "ollama",
+      "options": {
+        "base_url": "http://localhost:11434",
+        "model": "llama3"
+      }
+    }
+  ],
+  "requests": [
+    {
+      "id": "crew-summary",
+      "provider": "crew",
+      "prompt": { "path": "docs/prompts/summary.tmpl" },
+      "parameters": {
+        "ticket": "TBD"
+      }
+    },
+    {
+      "id": "openai-summarize",
+      "provider": "openai",
+      "prompt": { "inline": "Summarise the following text:\n\n{{.content}}" },
+      "parameters": {
+        "content": ""
+      },
+      "options": {
+        "temperature": 0.2
+      }
+    },
+    {
+      "id": "ollama-qa",
+      "provider": "ollama",
+      "prompt": { "inline": "Answer the question: {{.question}}" },
+      "parameters": {
+        "question": ""
+      }
+    }
+  ]
+}
+

@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "providers": [
+    {
+      "name": "ollama-local",
+      "type": "ollama",
+      "options": {
+        "base_url": "http://localhost:11434",
+        "model": "llama3.2:latest"
+      }
+    }
+  ],
+  "requests": [
+    {
+      "id": "ollama-chat",
+      "provider": "ollama-local",
+      "prompt": {
+        "inline": "{{.system}}\n\nUser: {{.query}}\nAssistant:"
+      },
+      "parameters": {
+        "system": "You are a helpful assistant.",
+        "query": ""
+      }
+    }
+  ]
+}
+

@@ -1,0 +1,35 @@
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binaries
+*.test
+
+# Output of the go coverage tool
+*.out
+
+# Build directories
+bin/
+build/
+
+# Go workspace caches
+*.log
+*.tmp
+
+# IDE/editor artifacts
+.idea/
+.vscode/
+.DS_Store
+.fleet/
+
+# Go modules download cache (if vendoring)
+vendor/
+
+# Temporary or generated files
+coverage/
+dist/
+
+
